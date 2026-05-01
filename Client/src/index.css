@@ -1,111 +1,144 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import 'tailwindcss';
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+@theme {
+  --font-poppins: "Poppins", sans-serif;
+  --font-poppins-bold: "Poppins-Bold", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+@font-face {
+    font-family: "Poppins";
+    src: url("/Fonts/Poppins/Poppins-Regular.ttf") format("truetype");
+}
+@font-face {
+    font-family: "Poppins-bold";
+    src: url("/Fonts/Poppins/Poppins-Bold.ttf") format("truetype");
 }
 
-body {
-  margin: 0;
+/* @font-face {
+    font-family: 'Inter';
+    src: url('/Fonts/Inter_24pt-Medium.ttf') format("truetype");
+} */
+
+html, body{
+    scroll-behavior: smooth;
+    background: #000;
+    overflow-x: hidden;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+body::-webkit-scrollbar{
+    display: none;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+@layer base{
+    main{
+        @apply bg-black text-gray-200 font-poppins cursor-default;
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
+        h1{
+            @apply font-poppins-bold;
+        }
+        p{
+            @apply text-sm;
+        }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
+        #Landing{
+            @apply w-full h-dvh bg-black flex flex-col gap-46;
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+
+            #Navbar-landing{
+                @apply w-full px-8 text-gray-400 h-10 flex justify-between items-center fixed z-20 bg-black/50 backdrop-blur-2xl;
+
+                h1{
+                    @apply font-poppins-bold text-2xl pr-4 text-gray-100;
+                }
+                .active{
+                    @apply text-cyan-200;
+                }
+            }
+
+            #Hero{
+                @apply w-dvw;
+
+                .background{
+                    @apply relative w-[90%] min-h-screen h-[120%] mx-auto flex flex-col items-center justify-center gap-36 z-0;
+
+                    &::before {
+                        content: '';
+                        @apply absolute inset-0 bg-[url(https://lh3.googleusercontent.com/aida-public/AB6AXuDESkVXe0m9HbMEtOIXyiZdaMVHnXXfX64zbJf_L2zf5JMPo1Sfl8m3BidbPvJpa4Zv7k5SxBCnoHMdXIvAQNT_uDfzlprjsnEAMoTWSXZISBJfN0sAsRSFHm3eNyWliV7v5bjkn5sjdPWvx4qHCUA3_V3xTDD3p8u1cgbHxWsqkIl36aXjvAwP8SSJiIA7CV2dVxe2LqRRhplBJ35Viggh0WeJslPGbRvVgmky5mg_WJdbzbrM0smkEUix2p0vAfX2bc7yrMYcMQ)] bg-black/30 grayscale bg-blend-color bg-no-repeat bg-top bg-cover -z-10;
+                    }
+    
+                    .btns{
+                        @apply flex gap-2 text-sm items-center;
+        
+                        .btn1{
+                            @apply bg-linear-90 to-blue-700 from-cyan-100 px-6 md:px-12 py-2 md:py-4 rounded text-black cursor-pointer hover:to-cyan-100 hover:from-blue-700 grayscale-0 transition-colors duration-1000 ;
+                        }
+                        .btn2{
+                            @apply px-12 py-4 rounded cursor-pointer bg-black/80;
+                        }
+                    }
+                }
+            }
+
+            #Collection{
+                @apply w-dvw h-[120%] pt-10 my-6 bg-black;
+
+                .box{
+                    @apply bg-black/40 bg-blend-color grayscale hover:bg-black/20 transition-all duration-300 cursor-pointer hover:grayscale-50 hover:scale-102;
+                }
+            }
+
+            #Trending{
+                @apply pt-16 px-10 mt-56 w-dvw h-[120%] text-gray-200;
+
+                h1{
+                    @apply tracking-wide font-poppins;
+                }
+
+                .bento{
+                    @apply w-full h-[90%] grid grid-cols-4 grid-rows-2 gap-6;
+                }
+            }
+
+            #About{
+                @apply w-dvw h-dvh pt-20 my-10 flex justify-evenly items-center;
+                h1{
+                    @apply mb-10;
+                }
+                p{
+                    @apply text-sm mt-5 text-gray-300;
+                }
+            }
+
+            #Footer{
+                @apply w-dvw h-94 flex flex-col gap-10 items-center my-20 py-10;
+
+                .container{
+                    @apply w-full h-full flex justify-around gap-14 md:px-20 px-6;
+
+                    div{
+                        @apply w-1/2;
+    
+                        h1{
+                            @apply text-3xl;
+                        }
+                        h2{
+                            @apply font-poppins font-bold ;
+                        }
+    
+                        p{
+                            @apply text-sm text-gray-400 mt-5;
+                        }
+                        a{
+                            @apply text-sm text-gray-400 mt-5;
+                        }
+                    }
+                }
+                
+            }
+        }
+
+        #Login{
+            @apply h-dvh w-dvw;
+        }
+    }
 }
